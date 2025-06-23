@@ -1,0 +1,35 @@
+.scanned-name {
+    color: #174964;
+    font-weight: 700;
+    font-size: 3.5rem;
+}
+
+.home {
+    font-size: 3.5rem;
+    color: #376D4C;
+    font-weight: 400;
+}
+
+.unsuccessful {
+    font-size: 3.5rem;
+    color: #D76733;
+    font-weight: 400;
+}
+
+.fade {
+    animation: fadeOut 5s forwards;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
