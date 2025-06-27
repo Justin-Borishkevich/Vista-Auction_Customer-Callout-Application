@@ -1,0 +1,12 @@
+# Root level ignores
+node_modules/
+.env
+
+# Client specific ignores
+client/node_modules/
+client/build/
+
+# Server specific ignores
+server/node_modules/
+server/.env
+server/dist/
