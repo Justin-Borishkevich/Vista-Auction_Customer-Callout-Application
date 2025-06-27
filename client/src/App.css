@@ -15,7 +15,8 @@
 
 .App-header {
   background-color: #161C48;
-  height: 200px;
+  height: fit-content;
+  padding-bottom: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
