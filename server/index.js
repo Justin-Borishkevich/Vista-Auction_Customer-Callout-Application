@@ -107,7 +107,7 @@ app.post('/api/customers/scan', async (req, res) => {
                 },
                 "audioConfig": {
                     "audioEncoding": "MP3",
-                    "effectsProfileId": ["small-bluetooth-speaker-class-device"],
+                    "effectsProfileId": ["large-home-entertainment-class-device"],
                     "pitch": 0,
                     "speakingRate": 0.8
                 }
