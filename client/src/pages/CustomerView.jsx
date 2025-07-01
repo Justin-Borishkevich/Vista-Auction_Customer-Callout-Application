@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import QrScanner from "../components/QrScanner";
+import { useState, useEffect } from "react";
 import TextToSpeech from "../components/TextToSpeech";
 import styles from "./CustomerView.module.css";
 
@@ -40,7 +39,7 @@ export default function CustomerView() {
     }, [])
 
 
-    const addCustomerToUI = (qrCode, id = Date.now(id)) => {
+    const addCustomerToUI = (qrCode, id = Date.now()) => {
         setScannedCustomers((prev) => [{ id, qrCode }, ...prev]);
         return id;
     };

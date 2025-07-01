@@ -1,13 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import QrScanner from "../components/QrScanner";
-import TextToSpeech from "../components/TextToSpeech";
 import { scanCustomer } from "../services/api";
 import "./Home.css";
 
 export default function Home() {
     const [scannedCustomers, setScannedCustomers] = useState([]);
     const [error, setError] = useState(null);
-    const [newAudio, setNewAudio] = useState(null)
     const [selectedVoiceProfile, setSelectedVoiceProfile] = useState('en-AU-Chirp-HD-D');
     const [selectedLanguageCode, setSelectedLanguageCode] = useState('en-AU');
 

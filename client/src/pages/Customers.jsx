@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import "./Customers.css";
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 // Utility: Format dates in Eastern Time
 function formatDateWithTimeZone(dateString) {
@@ -21,7 +23,7 @@ export default function Customers() {
     useEffect(() => {
         async function fetchCustomers() {
             try {
-                const res = await fetch('http://localhost:5000/api/customers');
+                const res = await fetch(`${API_BASE_URL}/api/customers`);
                 if (!res.ok) throw new Error('Failed to fetch customers');
                 const data = await res.json();
                 setCustomers(Array.isArray(data) ? data : []);

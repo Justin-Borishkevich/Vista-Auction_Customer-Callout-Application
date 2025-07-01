@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export default function QrScanner({ onScan }) {
     const QrScanRef = useRef(''); // Ref keeps value between renders without causing re-render

@@ -5,7 +5,8 @@ const db = require('./db');
 require('dotenv').config();
 
 const app = express();
-app.use(cors({ origin: 'http://localhost:3000' }));
+const allowedOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:3000';
+app.use(cors({ origin: allowedOrigin }));
 app.use(express.json());
 
 

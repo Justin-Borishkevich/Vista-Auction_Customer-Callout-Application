@@ -1,5 +1,7 @@
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
 export async function scanCustomer(customerName, voiceProfile = 'en-AU-Chirp-HD-D', languageCode = 'en-AU') {
-    const response = await fetch('http://localhost:5000/api/customers/scan', {
+    const response = await fetch(`${API_BASE_URL}/api/customers/scan`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ customerName, voiceProfile, languageCode })
