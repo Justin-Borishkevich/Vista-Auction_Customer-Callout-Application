@@ -1,3 +1,8 @@
+.main-div {
+    background-color: #212650;
+    display: relative;
+}
+
 .scanned-list {
     display: flex;
     flex-direction: column;
@@ -43,6 +48,16 @@
     text-align: center;
 }
 
+.fullscreen-btn {
+    background: transparent;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    position: absolute;
+    right: 0;
+}
+
+
 @keyframes fadeOut {
     0% {
         opacity: 1;
@@ -78,3 +93,4 @@
         color: white;
     }
 }
+

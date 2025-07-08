@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import TextToSpeech from "../components/TextToSpeech";
 import styles from "./CustomerView.module.css";
+import FullscreenButton from "../components/FullscreenButton";
 
 
 
@@ -48,14 +49,30 @@ export default function CustomerView() {
         setScannedCustomers((prev) => prev.filter((customer) => customer.id !== id));
     };
 
+    /* 
+    ------ Dev Testing ------
+    
+    useEffect(() => {
+        const initialCustomers = [
+        { qrCode: 'sinä olet mukava', date: Date.now() },
+        { qrCode: 'Jimmy', date: Date.now() },
+        { qrCode: 'Bob Smith', date: Date.now() },
+        { qrCode: 'sinä olet mukava', date: Date.now() }
+        ];
+        setScannedCustomers(initialCustomers);
+    }, []);
+
+    */
+
     return (
-        <div>
+        <div className={styles["main-div"]}>
             <TextToSpeech newAudio={newAudio} />
-            <div className={styles["scanned-list"]}>
+            <FullscreenButton className={styles["fullscreen-btn"]} targetId="scanned-list" />
+            <div id="scanned-list" className={styles["scanned-list"]}>
                 {scannedCustomers.length === 0 && <p className={styles.unsuccessful}>Welcome to <span className={styles.logo}><span className={styles.orange}>Vista</span> Auction!</span></p>}
                 {scannedCustomers.map((customer) => (
                     <p className={`${styles.customer} ${styles.fade}`} key={customer.id}>
-                        <span className={styles["scanned-name"]}>{customer.qrCode}</span>
+                        <span className={styles["scanned-name"]}>📦 {customer.qrCode}</span>
                     </p>
                 ))}
             </div>
