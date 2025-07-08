@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import "./Customers.css";
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API_BASE_URL = process.env.REACT_APP_API_URL;
 
 // Utility: Format dates in Eastern Time
 function formatDateWithTimeZone(dateString) {
