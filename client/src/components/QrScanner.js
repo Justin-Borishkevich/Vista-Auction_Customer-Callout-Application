@@ -14,7 +14,12 @@ export default function QrScanner({ onScan }) {
 
             // If Enter key, process scan
             if (e.keyCode === 13 && QrScanRef.current.length > 0) {
-                onScan(QrScanRef.current);
+                const processed  = processName(QrScanRef.current);
+
+                if (processed) {
+                    onScan(processed);
+                }
+
                 QrScanRef.current = ''; // Reset after scan
                 clearTimeout(clearTimerRef.current);
             }
@@ -32,6 +37,42 @@ export default function QrScanner({ onScan }) {
 
         return () => document.removeEventListener('keydown', handleKeyDown);
     }, [onScan]);
+
+    function processName(input) {
+        const trimmed = input.trim();
+
+        // Exlude numbers
+        if (/\d/.test(trimmed)) return null;
+
+        // Exlude QR Codes from items, gaylords, and location ID's
+        const excludedPatters = [
+            /^CLT1-\d+-\d+-\d+-\d+$/,
+            /^CLT1-GL-\d+$/,
+            /^VALPN-\d+$/
+        ];
+
+        if (excludedPatters.some(pattern => pattern.test(trimmed))) {
+            return null
+        }
+
+        // Split into words
+        const words = trimmed.split(/\s+/);
+
+        if (words.length === 0) return null;
+
+        // Convert each word into title case
+        const titleCased = words.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+
+        // If only one word, return it
+        if (titleCased.length === 1) {
+            return titleCased[0];
+        }
+
+        // If multiple words, return "First L."
+        const first = titleCased[0];
+        const lastInitial = titleCased[1].charAt(0);
+        return `${first} ${lastInitial}.`;
+    }
 
     return null;
 }
