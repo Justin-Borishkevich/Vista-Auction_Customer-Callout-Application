@@ -55,6 +55,13 @@
     border: none;
     position: absolute;
     right: 0;
+    cursor: pointer;
+
+    transition: transform 0.1s ease;
+}
+
+.fullscreen-btn:active {
+    transform: scale(0.90);
 }
 
 

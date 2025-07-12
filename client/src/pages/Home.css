@@ -24,6 +24,48 @@
     animation: fadeOut 5s forwards;
 }
 
+.voice-options-label {
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    height: fit-content;
+    
+    background-color: rgb(240, 240, 240);
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.voice-options {
+    background-color: transparent;
+    border-radius: 5px;
+    margin-left: 10px;
+    font-weight: bold;
+    padding: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.voice-options:hover {
+  border-color: #007BFF;
+}
+
+.voice-options:focus {
+  outline: none;
+  border-color: #007BFF;
+  box-shadow: 0 0 3px rgba(0,123,255,0.5);
+}
+
+.homepage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+
 @keyframes fadeOut {
     0% {
         opacity: 1;

@@ -41,9 +41,6 @@ export default function QrScanner({ onScan }) {
     function processName(input) {
         const trimmed = input.trim();
 
-        // Exlude numbers
-        if (/\d/.test(trimmed)) return null;
-
         // Exlude QR Codes from items, gaylords, and location ID's
         const excludedPatters = [
             /^CLT1-\d+-\d+-\d+-\d+$/,
@@ -55,8 +52,16 @@ export default function QrScanner({ onScan }) {
             return null
         }
 
+        // Remove all digits from the input
+        const noNumbers = trimmed.replace(/\d+/g, '').trim();
+
+        // If no letters remain, return null
+        if (!/[a-zA-Z]/.test(noNumbers)) {
+            return null;
+        }
+
         // Split into words
-        const words = trimmed.split(/\s+/);
+        const words = noNumbers.split(/\s+/);
 
         if (words.length === 0) return null;
 

@@ -10,6 +10,66 @@ export default function Home() {
     const [selectedLanguageCode, setSelectedLanguageCode] = useState('en-AU');
 
 
+    const voiceOptions = [
+        {
+            label: "Australian Male (Chirp)",
+            voiceProfile: "en-AU-Chirp-HD-D",
+            languageCode: "en-AU"
+        },
+        {
+            label: "US Male (Wavenet)",
+            voiceProfile: "en-US-Wavenet-D",
+            languageCode: "en-US"
+        },
+        {
+            label: "US Male 3",
+            voiceProfile: "en-US-Polyglot-1",
+            languageCode: "en-US"
+        },
+        {
+            label: "US Male 4",
+            voiceProfile: "en-US-Chirp3-HD-Umbriel",
+            languageCode: "en-US"
+        },
+        {
+            label: "US Male 5",
+            voiceProfile: "en-US-Chirp3-HD-Orus",
+            languageCode: "en-US"
+        }
+        // ,
+        // {
+        //     label: "RU Male",
+        //     voiceProfile: "ru-RU-Standard-D",
+        //     languageCode: "ru-RU"
+        // },
+        // {
+        //     label: "DO NOT USE (AA)",
+        //     voiceProfile: "en-US-Chirp3-HD-Zubenelgenubi",
+        //     languageCode: "en-US"
+        // },
+        // {
+        //     label: "DO NOT USE (AA2)",
+        //     voiceProfile: "en-US-Chirp3-HD-Sadachbia",
+        //     languageCode: "en-US"
+        // },
+        // {
+        //     label: "DO NOT USE (IN)",
+        //     voiceProfile: "hi-IN-Chirp3-HD-Orus",
+        //     languageCode: "hi-IN"
+        // },
+        // {
+        //     label: "DO NOT USE (IN2)",
+        //     voiceProfile: "ta-IN-Chirp3-HD-Alnilam",
+        //     languageCode: "ta-IN"
+        // },
+        // {
+        //     label: "Japan",
+        //     voiceProfile: "ja-JP-Chirp3-HD-Charon",
+        //     languageCode: "ja-JP"
+        // },
+    ];
+
+
     const handleScan = async (qrCode) => {
         const id = Date.now();
         setScannedCustomers((prev) => [{ id, qrCode }, ...prev]);
@@ -18,7 +78,6 @@ export default function Home() {
         try {
             const data = await scanCustomer(qrCode, selectedVoiceProfile, selectedLanguageCode);
             const audio = `data:audio/mp3;base64,${data.audio}`;
-            // setNewAudio({ id, audio });
 
             localStorage.setItem('lastScannedCustomer', JSON.stringify({
                 id: id,
@@ -42,27 +101,27 @@ export default function Home() {
     };
 
     return (
-        <div>
+        <div className="homepage">
             <h2>Welcome to the QR Customer App!</h2>
 
-            {/* Dropdowns to select voice and language */}
-            {/* <label>
-                Voice Profile:
-                <select value={selectedVoiceProfile} onChange={e => setSelectedVoiceProfile(e.target.value)}>
-                    <option value="en-AU-Chirp-HD-D">Australian Male (Chirp)</option>
-                    <option value="en-US-Wavenet-D">US Male (Wavenet)</option>
+            <label className="voice-options-label">
+                Voice:
+                <select
+                    className="voice-options"
+                    value={selectedVoiceProfile}
+                    onChange={e => {
+                        const selected = voiceOptions.find(opt => opt.voiceProfile === e.target.value);
+                        setSelectedVoiceProfile(selected.voiceProfile);
+                        setSelectedLanguageCode(selected.languageCode);
+                    }}
+                >
+                    {voiceOptions.map(option => (
+                        <option key={option.voiceProfile} value={option.voiceProfile}>
+                            {option.label}
+                        </option>
+                    ))}
                 </select>
             </label>
-
-            <label>
-                Language Code:
-                <select value={selectedLanguageCode} onChange={e => setSelectedLanguageCode(e.target.value)}>
-                    <option value="en-AU">English (Australia)</option>
-                    <option value="en-US">English (US)</option>
-                </select>
-            </label> */}
-
-            {/* <TextToSpeech newAudio={newAudio} /> */}
 
             <div className="scanned-list">
                 {scannedCustomers.length === 0 && <p className="unsuccessful">No Customer scanned</p>}
