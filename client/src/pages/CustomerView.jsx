@@ -41,7 +41,17 @@ export default function CustomerView() {
 
 
     const addCustomerToUI = (qrCode, id = Date.now()) => {
-        setScannedCustomers((prev) => [{ id, qrCode }, ...prev]);
+        setScannedCustomers((prev) => { 
+            const alreadyDisplayed = prev.some(customer => customer.qrCode === qrCode);
+
+            if (alreadyDisplayed) {
+                return prev;
+            }
+
+
+            return [{ id, qrCode }, ...prev];
+        });
+
         return id;
     };
 
