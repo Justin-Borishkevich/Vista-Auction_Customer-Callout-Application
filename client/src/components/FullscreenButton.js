@@ -15,7 +15,9 @@ const FullscreenButton = ({ targetId, className }) => {
     };
 
     return (
-        <button className={className} onClick={handleClick}><img src="/full-screen.png" alt='Full Screen' width='50px'/></button>
+        <button className={className} onClick={handleClick}>
+            <img src="/full-screen.png" alt='Full Screen' width='50px'/>
+        </button>
     );
 };
 
