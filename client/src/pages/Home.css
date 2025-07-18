@@ -63,6 +63,23 @@
     align-items: center;
 }
 
+.fullscreen-btn {
+    background: transparent;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    position: absolute;
+    right: 0;
+    cursor: pointer;
+
+    transition: transform 0.1s ease;
+}
+
+.fullscreen-btn:active {
+    transform: scale(0.90);
+}
+
+
 
 
 

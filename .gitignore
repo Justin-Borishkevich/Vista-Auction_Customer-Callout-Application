@@ -44,3 +44,6 @@ coverage/
 *.cache/
 .cache/
 public/static/
+
+# Internal Voice storage
+audio/

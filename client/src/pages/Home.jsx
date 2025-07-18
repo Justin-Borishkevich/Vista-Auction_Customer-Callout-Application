@@ -1,6 +1,7 @@
 import { useState } from "react";
 import QrScanner from "../components/QrScanner";
 import { scanCustomer } from "../services/api";
+import FullscreenButton from "../components/FullscreenButton";
 import "./Home.css";
 
 export default function Home() {
@@ -102,6 +103,7 @@ export default function Home() {
 
     return (
         <div className="homepage">
+            <FullscreenButton className={"fullscreen-btn"} />
             <h2>Welcome to the QR Customer App!</h2>
 
             <label className="voice-options-label">

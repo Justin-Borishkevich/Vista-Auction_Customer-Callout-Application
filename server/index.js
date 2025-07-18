@@ -22,7 +22,7 @@ app.get('/api/customers', async (req, res) => {
             SELECT c.*, a.audio_base64 as audio_base64
             FROM customers c
             LEFT JOIN audio_files a ON a.customer_id = c.id
-            ORDER BY a.created_at DESC
+            ORDER BY c.created_at::timestamp DESC
         `);
         res.json(result.rows);
     } catch (err) {
